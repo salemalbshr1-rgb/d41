@@ -1,0 +1,277 @@
+Absolutely! Here’s a **single HTML file** for a beautiful modern e-commerce homepage, complete with background images, navigation bar, images with alt text, headers, footers, text descriptions, buttons, and links—all with HTML, CSS, and JS in one file. 🌟  
+**Feel free to copy and customize as you like!**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>PearShop – Modern E-Commerce</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --light: #f9fafb;
+      --dark: #111827;
+      --accent: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: var(--dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .overlay {
+      background: rgba(249, 250, 251, 0.84);
+      min-height: 100vh;
+      width: 100vw;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 0;
+    }
+
+    header, nav, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 32px 0 0 0;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    nav {
+      margin: 16px auto 32px auto;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 36px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 32px auto;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      transition: transform 0.18s, box-shadow 0.18s;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .product-card:hover {
+      transform: translateY(-6px) scale(1.018);
+      box-shadow: 0 8px 32px rgba(79,70,229,0.12);
+    }
+
+    .product-card img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+    .product-desc {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 18px;
+      text-align: center;
+      min-height: 40px;
+    }
+    .product-price {
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .add-cart-btn {
+      padding: 10px 28px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(79,70,229,0.08);
+      transition: background 0.18s;
+    }
+    .add-cart-btn:active {
+      background: var(--primary-dark);
+    }
+
+    .cart-notice {
+      display: none;
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 40px;
+      border-radius: 24px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(79,70,229,0.17);
+      z-index: 99;
+      font-size: 1.08rem;
+      animation: fadein 0.2s;
+    }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+    footer {
+      margin-top: auto;
+      background: rgba(79,70,229,0.97);
+      color: #fff;
+      padding: 30px 0 20px 0;
+      text-align: center;
+      font-size: 1rem;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .footer-links {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #fff;
+      text-decoration: underline;
+      margin: 0 20px;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    @media(max-width:700px){
+      .products { grid-template-columns: 1fr; }
+      nav { gap: 20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <header>
+    <span class="logo">🍐 PearShop</span>
+    <div style="font-size: 1.1rem; color:#888; font-weight:500; margin-bottom:4px;">Your source for modern, beautiful products</div>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <section style="text-align:center; margin-bottom:32px;">
+      <h1 style="font-size:2.2rem;font-weight:700; color:var(--primary-dark); margin-bottom:7px;">Featured Products</h1>
+      <p style="font-size:1.165rem;color:#444;">Discover our bestsellers, carefully curated just for you.</p>
+    </section>
+    <section class="products">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1513708927688-890a2c2916a2?auto=format&fit=crop&w=400&q=80"
+            alt="Minimalist white ceramic mug" />
+        <span class="product-title">Ceramic Mug</span>
+        <div class="product-desc">Elegant, dishwasher-safe mug for your morning rituals ☕️</div>
+        <span class="product-price">$12.99</span>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=400&q=80"
+          alt="Soft grey throw blanket on a chair" />
+        <span class="product-title">Cozy Throw Blanket</span>
+        <div class="product-desc">Super-soft blanket, perfect for those chilly evenings 🌙</div>
+        <span class="product-price">$29.50</span>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1503342452485-86a096e43980?auto=format&fit=crop&w=400&q=80"
+          alt="Premium wireless headphones" />
+        <span class="product-title">Wireless Headphones</span>
+        <div class="product-desc">Noise-cancelling, 20-hour battery, crisp sound 🔊</div>
+        <span class="product-price">$109.99</span>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80"
+          alt="Stylish green houseplant in ceramic pot" />
+        <span class="product-title">Modern Houseplant</span>
+        <div class="product-desc">Low-maintenance, brings life to any room 🌱</div>
+        <span class="product-price">$15.00</span>
+        <button class="add-cart-btn">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+  <div class="cart-notice" id="cart-notice">
+    Item added to cart! 🛒
+  </div>
+  <footer>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Returns</a>
+      <a href="#">Support</a>
+    </div>
+    <div>
+      &copy; 2024 PearShop. Crafted with ❤️ and plenty of code!
+    </div>
+  </footer>
+  <script>
+    // Cart logic
+    let cartCount = 0;
+    const cartCountSpan = document.getElementById('cart-count');
+    const notice = document.getElementById('cart-notice');
+
+    document.querySelectorAll('.add-cart-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        cartCountSpan.textContent = cartCount;
+        // Show notice
+        notice.style.display = "block";
+        setTimeout(() => { notice.style.display = "none"; }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
+    .product-title {
